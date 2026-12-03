@@ -178,3 +178,172 @@ MD5sum: 95e714d2855a87f3e946b296f35aad5c
 SHA1: 1eef557f29ec959fb10e02154b5c72e02432bfb5
 SHA256: 1e689a666031fc88bb1e2a228f4a48383048460b13caa1f61ef53662853c604a
 
+Package: omadeb
+Version: 0.1.0+trixie
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omadeb-base (= 0.1.0+trixie), omadeb-gnome | omadeb-desktop
+Recommends: omadeb-configs, omadeb-docker, omadeb-gdm | omadeb-login, omadeb-plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omadeb, an omakase Debian setup for developers
+ Installs the Omadeb core and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+Filename: pool/omakasui-packages/base/v0.1.0/omadeb_0.1.0+trixie_all.deb
+Size: 2448
+MD5sum: d2e3a75d9a7382225a63d65aee96fc05
+SHA1: bcc0e0130385b0ad3d0668458ab65551297bb5ff
+SHA256: ca49634924dac49cea4a436b34aadb33150da5f0ff1eae8cf4815bf41d96c98c
+
+Package: omadeb-base
+Version: 0.1.0+trixie
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 31
+Depends: curl, fzf, git, gpg, gum, imagemagick, jq, unzip, wget
+Recommends: alacritty, asdcontrol, autoconf, bat, bison, btop, build-essential, cargo, chromium, clang, cmake, default-libmysqlclient-dev, eza, fastfetch, fd-find, ffmpeg, ffmpegthumbnailer, firefox-esr, flameshot, flatpak, fonts-cascadia-mono-nf, gh, imv, lazygit, libffi-dev, libgdbm-dev, libjemalloc2, libmagickwand-dev, libncurses-dev, libpq-dev, libreadline-dev, libreoffice, libsqlite3-0, libssl-dev, libvips42t64, libyaml-dev, localsend, mpv, omadeb-nvim, omadeb-walker, pinta, pipx, pkg-config, plocate, postgresql-client, python3-pip, ripgrep, rustc, sqlite3, starship, tlp, tmux, ufw, wl-clipboard, xdg-terminal-exec, xournalpp, zlib1g-dev, zoxide
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omadeb core: tools and system settings
+ The command-line tools the omadeb commands rely on, the default apps and
+ build dependencies as recommendations, and system settings shipped as
+ drop-ins: faster shutdown, a higher open-file limit, more inotify watches,
+ TCP MTU probing, function keys first on Apple keyboards and Firefox
+ policies.
+ .
+ Independent of the desktop: GNOME settings live in omadeb-gnome.
+Filename: pool/omakasui-packages/base/v0.1.0/omadeb-base_0.1.0+trixie_all.deb
+Size: 4296
+MD5sum: 99f7f9ea5fb57c7c83b78c7ea98cf269
+SHA1: 8532657df1427669b87812b41bdf393bf67da7a6
+SHA256: 455f98875496d057989cbca9d40ebddb05156ac71577e80a32bf2d3dd14b5587
+
+Package: omadeb-configs
+Version: 0.1.0+trixie
+Architecture: all
+Source: omakasui-configs
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 168
+Recommends: bash-completion, xdg-user-dirs
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Default configuration for Omadeb
+ Defaults for the shell and the command-line and desktop apps of Omadeb,
+ kept in /usr/share/omadeb-configs and updated with the package. Files in
+ home are thin includes or are never written at all: the user's own files
+ always win, and removing the package leaves the session working.
+ .
+ Provides the omadeb dotfiles commands (install, customize, status, diff,
+ reset) and an XDG layer with default applications, user directories and
+ desktop entries.
+Filename: pool/omakasui-packages/configs/v0.1.0/omadeb-configs_0.1.0+trixie_all.deb
+Size: 37744
+MD5sum: 10f657a8949de191cd738e1592a4deb6
+SHA1: 653fe309d1123104af350ba5b2400cc883eec0a1
+SHA256: 2262d00f45e90d8925215ece68805674b2e907f8425e564ebe4968d9bfdc8424
+
+Package: omadeb-docker
+Version: 0.1.0+trixie
+Architecture: all
+Source: omakasui-docker
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 18
+Depends: docker-ce | docker.io, init-system-helpers
+Recommends: docker-buildx-plugin | docker-buildx, docker-compose-plugin | docker-compose-v2 | docker-compose, lazydocker, ufw-docker
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Docker settings for Omadeb
+ Capped container logs, container DNS through the host's resolver, and
+ Docker started on demand by its socket instead of at boot.
+ .
+ Nobody joins the docker group, which is root-equivalent: Docker runs
+ through sudo or polkit. Sudoless Docker is an explicit choice, behind a
+ warning: omadeb setup sudoless-docker.
+Filename: pool/omakasui-packages/docker/v0.1.0/omadeb-docker_0.1.0+trixie_all.deb
+Size: 3260
+MD5sum: 1af6e9098b68786eb3bc2051a4849df7
+SHA1: dda6b34d1796f0b7ffae607687bd2b3479502a73
+SHA256: 1923a737f06cc48a8e7d10928d7787843a05bc213eafe67ccf23e92e1e29bfb1
+
+Package: omadeb-gdm
+Version: 0.1.0+trixie
+Architecture: all
+Source: omakasui-gdm
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: gdm3
+Provides: omadeb-login
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: GDM login module for Omadeb
+ The login screen of Omadeb. Provides omadeb-login.
+ .
+ For now it carries only dependencies: the branded greeter moves here next,
+ as dconf snippets instead of edits to GDM's own files.
+Filename: pool/omakasui-packages/gdm/v0.1.0/omadeb-gdm_0.1.0+trixie_all.deb
+Size: 2196
+MD5sum: 01d735f370df68f161a6071949f1b27e
+SHA1: 9e47b4f6d7c93c43a6353e62d4a6ab031d99b197
+SHA256: 939799d4a4d509a4ccb47c7bebfc407d4afbf7b5dab5584acb43d5b2a85d3b19
+
+Package: omadeb-gnome
+Version: 0.1.0+trixie
+Architecture: all
+Source: omakasui-gnome
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: gnome-shell
+Recommends: gir1.2-clutter-1.0, gir1.2-gtop-2.0, gnome-shell-extension-manager, gnome-software-plugin-flatpak, gnome-sushi, gnome-tweaks, nautilus-open-any-terminal, python3-nautilus, yaru-theme-gnome-shell, yaru-theme-gtk, yaru-theme-icon, yaru-theme-sound
+Provides: omadeb-desktop
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: GNOME desktop module for Omadeb
+ The GNOME packages Omadeb relies on. Provides omadeb-desktop.
+ .
+ For now it carries only dependencies: settings, extensions and the GNOME
+ side of the omadeb commands move here next.
+Filename: pool/omakasui-packages/gnome/v0.1.0/omadeb-gnome_0.1.0+trixie_all.deb
+Size: 2316
+MD5sum: 7c5d9c2fa6665123502877c70ca4328d
+SHA1: f04f12f46ea8d8b748613361e23f7245973b07cf
+SHA256: 8a7b2f00948b39fe4963dd90619c9ead316d44f355fcf3a7f185594c5a56aa27
+
+Package: omadeb-plymouth
+Version: 0.1.0+trixie
+Architecture: all
+Source: omakasui-plymouth
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: plymouth
+Recommends: plymouth-themes
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Boot splash module for Omadeb
+ The boot splash of Omadeb.
+ .
+ For now it carries only dependencies: the theme moves here next, as a
+ plymouth alternative instead of a copy in /usr/share.
+Filename: pool/omakasui-packages/plymouth/v0.1.0/omadeb-plymouth_0.1.0+trixie_all.deb
+Size: 2196
+MD5sum: 306eb5cbe31338fe8afb99518a596b2a
+SHA1: 86036ebde7d44fb90a2091a789b9a7660bc3a190
+SHA256: b8ade30ffdfd08ca64cb06f058b569ef6d61c7f30168f0c8fe754674ca37e015
+

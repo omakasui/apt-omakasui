@@ -161,3 +161,171 @@ MD5sum: e0eaf61dbcbaeea67ac87adf9ee42115
 SHA1: 29c5152f15c9fc32d5ea246979694cda1405ca47
 SHA256: ed47852d13dfbd6187589b7e8f64f55f2c2ba63a8724b71ea5bcd0207a550efa
 
+Package: omakub
+Version: 0.1.0+resolute
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omakub-base (= 0.1.0+resolute), omakub-gnome | omakub-desktop
+Recommends: omakub-configs, omakub-docker, omakub-gdm | omakub-login, omakub-plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omabuntu, an omakase Ubuntu setup for developers
+ Installs the Omabuntu core and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+Filename: pool/omakasui-packages/base/v0.1.0/omakub_0.1.0+resolute_all.deb
+Size: 2334
+MD5sum: 364308ead0f2e064e3f146803f008cee
+SHA1: 5878ca9459e2fbe786cb2586231e01993837fca1
+SHA256: f54c07da91024d67849f9197d8ce5e6fcc8355f6dd5aea5e0516faae1574c998
+
+Package: omakub-base
+Version: 0.1.0+resolute
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 34
+Depends: curl, fzf, git, gpg, gum, imagemagick, jq, unzip, wget
+Recommends: alacritty, asdcontrol, autoconf, bat, bison, btop, build-essential, cargo, clang, cmake, eza, fastfetch, fd-find, ffmpeg, ffmpegthumbnailer, flameshot, flatpak, fonts-cascadia-mono-nf, gh, imv, lazygit, libffi-dev, libgdbm-dev, libjemalloc2, libmagickwand-dev, libmysqlclient-dev, libncurses-dev, libpq-dev, libreadline-dev, libreoffice, libsqlite3-0, libssl-dev, libvips42t64, libyaml-dev, localsend, mpv, omakub-nvim, omakub-walker, pinta, pipx, pkg-config, plocate, postgresql-client, python3-pip, ripgrep, rustc, sqlite3, starship, tlp, tmux, ufw, wl-clipboard, xdg-terminal-exec, xournalpp, zlib1g-dev, zoxide
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omabuntu core: tools and system settings
+ The command-line tools the omakub commands rely on, the default apps and
+ build dependencies as recommendations, and system settings shipped as
+ drop-ins: faster shutdown, a higher open-file limit, more inotify watches,
+ TCP MTU probing, function keys first on Apple keyboards, Firefox policies
+ and a pin that keeps snapd away.
+ .
+ Independent of the desktop: GNOME settings live in omakub-gnome.
+Filename: pool/omakasui-packages/base/v0.1.0/omakub-base_0.1.0+resolute_all.deb
+Size: 4398
+MD5sum: c81a68398e7119c8e42d0ec4dd8179a8
+SHA1: 595f3bc127fe6d7a68538d7c6cba07b4bf6d3388
+SHA256: c67d5a3684c89cf0b49e221cbbd9da6e7fc5f2d52caae0f2237b8c9a1064a65e
+
+Package: omakub-configs
+Version: 0.1.0+resolute
+Architecture: all
+Source: omakasui-configs
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 168
+Recommends: bash-completion, xdg-user-dirs
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Default configuration for Omabuntu
+ Defaults for the shell and the command-line and desktop apps of Omabuntu,
+ kept in /usr/share/omakub-configs and updated with the package. Files in
+ home are thin includes or are never written at all: the user's own files
+ always win, and removing the package leaves the session working.
+ .
+ Provides the omakub dotfiles commands (install, customize, status, diff,
+ reset) and an XDG layer with default applications, user directories and
+ desktop entries.
+Filename: pool/omakasui-packages/configs/v0.1.0/omakub-configs_0.1.0+resolute_all.deb
+Size: 38454
+MD5sum: 01396e4343fc0ee972c0cb88d310ce41
+SHA1: ad987b1dea3a57f9da670f6b4b0c301c41d77c0c
+SHA256: f4ffa3725797afc60386e3918d9fece6eccb47d0100f0b05c02e052f69f5e35d
+
+Package: omakub-docker
+Version: 0.1.0+resolute
+Architecture: all
+Source: omakasui-docker
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 18
+Depends: docker-ce | docker.io, init-system-helpers
+Recommends: docker-buildx-plugin | docker-buildx, docker-compose-plugin | docker-compose-v2 | docker-compose, lazydocker, ufw-docker
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Docker settings for Omabuntu
+ Capped container logs, container DNS through the host's resolver, and
+ Docker started on demand by its socket instead of at boot.
+ .
+ Nobody joins the docker group, which is root-equivalent: Docker runs
+ through sudo or polkit. Sudoless Docker is an explicit choice, behind a
+ warning: omakub setup sudoless-docker.
+Filename: pool/omakasui-packages/docker/v0.1.0/omakub-docker_0.1.0+resolute_all.deb
+Size: 3150
+MD5sum: b77ddd5fc6ba5fa894316fb2e3dbc01f
+SHA1: d8ab3241fbedb041cc32dee96cd5079067ac46e6
+SHA256: f4be315abff83743df52bd0be65ec3dac3f892eaf1fa9662dc0cefe712ad487c
+
+Package: omakub-gdm
+Version: 0.1.0+resolute
+Architecture: all
+Source: omakasui-gdm
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: gdm3
+Provides: omakub-login
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: GDM login module for Omabuntu
+ The login screen of Omabuntu. Provides omakub-login.
+ .
+ For now it carries only dependencies: the branded greeter moves here next,
+ as dconf snippets instead of edits to GDM's own files.
+Filename: pool/omakasui-packages/gdm/v0.1.0/omakub-gdm_0.1.0+resolute_all.deb
+Size: 2082
+MD5sum: 5a90b82551c4e8d0d44c554c67a697be
+SHA1: 6ba4e792fdd4a816b7cba28a67b1f0e40371c1de
+SHA256: 5695e9fedfd0c414444caae338343037e80348f3a335a91a2a22b5e18d4d89bb
+
+Package: omakub-gnome
+Version: 0.1.0+resolute
+Architecture: all
+Source: omakasui-gnome
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: gnome-shell
+Recommends: gir1.2-clutter-1.0, gir1.2-gtop-2.0, gnome-shell-extension-manager, gnome-software-plugin-flatpak, gnome-sushi, gnome-tweaks, nautilus-open-any-terminal, python3-nautilus
+Provides: omakub-desktop
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: GNOME desktop module for Omabuntu
+ The GNOME packages Omabuntu relies on. Provides omakub-desktop.
+ .
+ For now it carries only dependencies: settings, extensions and the GNOME
+ side of the omakub commands move here next.
+Filename: pool/omakasui-packages/gnome/v0.1.0/omakub-gnome_0.1.0+resolute_all.deb
+Size: 2180
+MD5sum: c57671791606d4ccb5510a5f3c878ba6
+SHA1: e5b445092a010b3930c97eb1b8b6f2122e8fde8a
+SHA256: 65b3d9df364a85966d19b27d83cae8743082d567aa722e10301d7068ec8b2bb4
+
+Package: omakub-plymouth
+Version: 0.1.0+resolute
+Architecture: all
+Source: omakasui-plymouth
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Boot splash module for Omabuntu
+ The boot splash of Omabuntu.
+ .
+ For now it carries only dependencies: the theme moves here next, as a
+ plymouth alternative instead of a copy in /usr/share.
+Filename: pool/omakasui-packages/plymouth/v0.1.0/omakub-plymouth_0.1.0+resolute_all.deb
+Size: 2052
+MD5sum: 4c99ece76e1718b18e865a13e49097ba
+SHA1: d6150ab94b8d5d1d4f83f56a5b2d88dca787dfe2
+SHA256: 2e9343032451b9882c010be2b1617c5df2d49e44e8c4259aaeda55062881da9d
+

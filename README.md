@@ -17,8 +17,15 @@ Each product also exposes `*-dev` suites. Dev includes stable packages from the 
 
 | Package | Upstream | Targets | Architectures |
 |---|---|---|---|
+| `omadeb` | [omadeb](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
+| `omadeb-base` | [omadeb-base](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
+| `omadeb-configs` | [omadeb-configs](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
 | `omadeb-devtools` | [omadeb-devtools](https://github.com/omakasui/omakasui-devtools) | omadeb/trixie | all |
+| `omadeb-docker` | [omadeb-docker](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
+| `omadeb-gdm` | [omadeb-gdm](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
+| `omadeb-gnome` | [omadeb-gnome](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
 | `omadeb-nvim` | [omadeb-nvim](https://github.com/omakasui/omakasui-nvim) | omadeb/trixie | all |
+| `omadeb-plymouth` | [omadeb-plymouth](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
 | `omadeb-walker` | [omadeb-walker](https://github.com/omakasui/omakasui) | omadeb/trixie | all |
 | `omadeb-zellij` | [omadeb-zellij](https://github.com/omakasui/omakasui-zellij) | omadeb/trixie | all |
 | `omakasui-core-archive-keyring` | [omakasui-core-archive-keyring](https://github.com/omakasui/keyrings) | omabuntu/noble, omabuntu/resolute, omadeb/trixie | all |
@@ -26,8 +33,15 @@ Each product also exposes `*-dev` suites. Dev includes stable packages from the 
 | `omakasui-nvim` | [omakasui-nvim](https://github.com/omakasui/omakasui-nvim) | omabuntu/noble, omabuntu/resolute, omadeb/trixie | all |
 | `omakasui-walker` | [omakasui-walker](https://github.com/omakasui/omakasui) | omabuntu/noble, omadeb/trixie | all |
 | `omakasui-zellij` | [omakasui-zellij](https://github.com/omakasui/omakasui-zellij) | omabuntu/noble, omabuntu/resolute, omadeb/trixie | all |
+| `omakub` | [omakub](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
+| `omakub-base` | [omakub-base](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
+| `omakub-configs` | [omakub-configs](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-devtools` | [omakub-devtools](https://github.com/omakasui/omakasui-devtools) | omabuntu/noble, omabuntu/resolute | all |
+| `omakub-docker` | [omakub-docker](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
+| `omakub-gdm` | [omakub-gdm](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
+| `omakub-gnome` | [omakub-gnome](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-nvim` | [omakub-nvim](https://github.com/omakasui/omakasui-nvim) | omabuntu/noble, omabuntu/resolute | all |
+| `omakub-plymouth` | [omakub-plymouth](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-walker` | [omakub-walker](https://github.com/omakasui/omakasui) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-zellij` | [omakub-zellij](https://github.com/omakasui/omakasui-zellij) | omabuntu/noble, omabuntu/resolute | all |
 
