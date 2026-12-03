@@ -23,11 +23,14 @@ jobs:
         env:
           PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: |
+          # The catalog is optional: only build-apt-omakasui owns the target list.
+          # repo and tag are optional too, and name where the assets of a package live;
+          # register-package.sh accepts only the repos listed in scripts/lib/pool.sh.
           jq -e '
             .schema_version == 2 and
-            (.catalog | type == "array" and length > 0) and
+            (.catalog == null or (.catalog | type == "array" and length > 0)) and
             (.packages | type == "array" and length > 0) and
-            all(.catalog[];
+            all(.catalog // [] | .[];
               (.product | test("^[a-z0-9-]+$")) and
               (.suite | test("^[a-z0-9-]+$")) and
               (.label | type == "string" and test("^[A-Za-z0-9_-]+$")) and
@@ -36,6 +39,8 @@ jobs:
               (.package | test("^[a-z0-9][a-z0-9+.-]*$")) and
               (.version | type == "string" and length > 0) and
               (.channel == "stable" or .channel == "dev") and
+              (.repo == null or (.repo | type == "string" and test("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"))) and
+              (.tag == null or (.tag | type == "string" and test("^[A-Za-z0-9][A-Za-z0-9._+-]*(/[A-Za-z0-9][A-Za-z0-9._+-]*)*$"))) and
               (.targets | type == "array" and length > 0) and
               all(.targets[];
                 (.product | test("^[a-z0-9-]+$")) and
@@ -45,6 +50,7 @@ jobs:
           ' <<< "$PAYLOAD" >/dev/null
 
       - name: Sync target catalog
+        if: github.event.client_payload.catalog != null
         env:
           CATALOG: ${{ toJson(github.event.client_payload.catalog) }}
         run: |
@@ -66,6 +72,13 @@ jobs:
             package=$(jq -r '.package' <<< "$entry")
             version=$(jq -r '.version' <<< "$entry")
             channel=$(jq -r '.channel' <<< "$entry")
+            source_args=()
+            if jq -e '.repo' <<< "$entry" >/dev/null; then
+              source_args+=(--repo "$(jq -r '.repo' <<< "$entry")")
+            fi
+            if jq -e '.tag' <<< "$entry" >/dev/null; then
+              source_args+=(--tag "$(jq -r '.tag' <<< "$entry")")
+            fi
 
             while IFS= read -r target; do
               product=$(jq -r '.product' <<< "$target")
@@ -74,7 +87,7 @@ jobs:
               bash scripts/register-package.sh \
                 --pkg "$package" --version "$version" \
                 --product "$product" --suite "$suite" \
-                --produces "$produces" --channel "$channel"
+                --produces "$produces" --channel "$channel" "${source_args[@]}"
             done < <(jq -c '.targets[]' <<< "$entry")
           done < <(jq -c '.[]' <<< "$PACKAGES")
 
