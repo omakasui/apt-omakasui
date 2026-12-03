@@ -1,13 +1,13 @@
 Architectures: amd64 arm64
 Codename: noble
 Components: main
-Date: Thu, 03 Dec 2026 06:30:38 +0000
+Date: Thu, 03 Dec 2026 15:47:54 +0000
 Description: Omabuntu packages
 Label: Omabuntu
 Origin: Omakasui
 Suite: noble
 MD5Sum:
- 0576dc7bd3e8028881d9995d938b740a              175 Release
+ 857d23ab132fed72fd43a2b6982155e3              175 Release
  e9236295182b4f6b65738310df61dfcd             7529 main/binary-amd64/Packages
  bb764cc93d8f42858955da1639ec950c             2349 main/binary-amd64/Packages.gz
  6ee4a55614f7221e4ff59e7702a88475             2336 main/binary-amd64/Packages.xz
@@ -15,7 +15,7 @@ MD5Sum:
  bb764cc93d8f42858955da1639ec950c             2349 main/binary-arm64/Packages.gz
  6ee4a55614f7221e4ff59e7702a88475             2336 main/binary-arm64/Packages.xz
 SHA1:
- 41c0a0cc9176d5bb89e1ae9b8dcf3625a79cc5ee              175 Release
+ d1c0343094034ad0d9708ff02fbe6635743e5fc4              175 Release
  537833cbe4306962f7062a1f7efe2773faff7392             7529 main/binary-amd64/Packages
  caaba1648aa576336074c7d22f1a55e29c39353a             2349 main/binary-amd64/Packages.gz
  25ecfcea6b7ed98b3a272cef845194ff4979663d             2336 main/binary-amd64/Packages.xz
@@ -23,7 +23,7 @@ SHA1:
  caaba1648aa576336074c7d22f1a55e29c39353a             2349 main/binary-arm64/Packages.gz
  25ecfcea6b7ed98b3a272cef845194ff4979663d             2336 main/binary-arm64/Packages.xz
 SHA256:
- 9bc97591093e11e04ec920e36977f61c07d138ae53dd65766e72be85146422cb              175 Release
+ 1a38e729080846ea654e7c0e428172e1167d62f5e3be6febd9f9dab216965aef              175 Release
  1f2a12a27b863619d2bf679447a15b770efb6bfbed5b0a9458093ef77f759317             7529 main/binary-amd64/Packages
  f89f32922b5da52fcf18c649e58e868691b10e4e30890a398b82100b690af892             2349 main/binary-amd64/Packages.gz
  80ec88d6384e73c8a556315b010f85544853ad878cc2fdfc1817ba070101605c             2336 main/binary-amd64/Packages.xz
@@ -31,7 +31,7 @@ SHA256:
  f89f32922b5da52fcf18c649e58e868691b10e4e30890a398b82100b690af892             2349 main/binary-arm64/Packages.gz
  80ec88d6384e73c8a556315b010f85544853ad878cc2fdfc1817ba070101605c             2336 main/binary-arm64/Packages.xz
 SHA512:
- 809c5506f6d4496340e13e28d568252dd3101a1a33397cde2a85d84ddf5f7d475743de880c97289bcf408876fcd54f193b0bf32d2c393ecb7c470c92592f0bc3              175 Release
+ ec2f4f16e6329146c7943aa013484a355f24010aec970b3b7e8b35386500d4869653afd298731dbe4979c8b606c4cb4be474d3b2217dba98af61db2c958c9abe              175 Release
  89acb8185b9904c2e59a026eeb60ed314dfc277fec3a943fd9fa8b5491d9047fe7643d522ba3203b448b394dff5a021e2e11b15507cb4a31d782dec05a7d670e             7529 main/binary-amd64/Packages
  0474a2da0dcdd6fb26b81350ed675615d61243222f96b2eca1fa17908fdb3daf9b150e7ecbaad9ca208e770fb769f97dbf0c27401040500751ab8841363981ef             2349 main/binary-amd64/Packages.gz
  7cf3502e7a5ef147e012d214b8339d1f745fdbb6db494652281065a49556b942a344b37ce968d029e85a2fc8d368261907cc4eb44dc4a2d64a6a9681b8bbd9df             2336 main/binary-amd64/Packages.xz

@@ -226,32 +226,6 @@ MD5sum: f376f35e09342ea0320496eb3f25e837
 SHA1: 13cc292fa805016213b108382ae15df2632670f9
 SHA256: bedc70fa849215a48211e6ace63b8dec290cfa379bb0056b45fe0459c11e4d5b
 
-Package: omakub-configs
-Version: 0.1.0+noble
-Architecture: all
-Source: omakasui-configs
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 168
-Recommends: bash-completion, xdg-user-dirs
-Section: misc
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Default configuration for Omabuntu
- Defaults for the shell and the command-line and desktop apps of Omabuntu,
- kept in /usr/share/omakub-configs and updated with the package. Files in
- home are thin includes or are never written at all: the user's own files
- always win, and removing the package leaves the session working.
- .
- Provides the omakub dotfiles commands (install, customize, status, diff,
- reset) and an XDG layer with default applications, user directories and
- desktop entries.
-Filename: pool/omakasui-packages/configs/v0.1.0/omakub-configs_0.1.0+noble_all.deb
-Size: 38458
-MD5sum: 7b1df4250388f23c7777e40fa07f84da
-SHA1: c2497269b0b007d4f829ef291dc5cbc1df55af1d
-SHA256: 249d192fe967577338f2057b91c92aaf35077c133ac22911f14cd06cc0407d37
-
 Package: omakub-docker
 Version: 0.1.0+noble
 Architecture: all
@@ -345,4 +319,30 @@ Size: 2048
 MD5sum: 7abfa2fc1cf2a12ffe13571128851d89
 SHA1: 7926380ada245a88a5949c104d259213451843c3
 SHA256: eb56a5bada1ef086ee12a1bd68d05a51cabeae7b0057d708f916929550a66c40
+
+Package: omakub-configs
+Version: 0.2.0+noble
+Architecture: all
+Source: omakasui-configs
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 168
+Recommends: bash-completion, xdg-user-dirs
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Default configuration for Omabuntu
+ Defaults for the shell and the command-line and desktop apps of Omabuntu,
+ kept in /usr/share/omakub-configs and updated with the package. Files in
+ home are thin includes or are never written at all: the user's own files
+ always win, and removing the package leaves the session working.
+ .
+ Provides the omakub dotfiles commands (install, customize, status, diff,
+ reset) and an XDG layer with default applications, user directories and
+ desktop entries.
+Filename: pool/omakasui-packages/configs/v0.2.0/omakub-configs_0.2.0+noble_all.deb
+Size: 38662
+MD5sum: 1dc6ca4380ceeffb2b9b7bffa8282600
+SHA1: 312943c43681d010612f4e45e50495268ee520bb
+SHA256: 1f57a80d988bc3658e33ca819e6de6ca622190a97b01f5336777704dee46954a
 

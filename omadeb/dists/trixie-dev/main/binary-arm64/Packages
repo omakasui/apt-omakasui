@@ -226,32 +226,6 @@ MD5sum: 99f7f9ea5fb57c7c83b78c7ea98cf269
 SHA1: 8532657df1427669b87812b41bdf393bf67da7a6
 SHA256: 455f98875496d057989cbca9d40ebddb05156ac71577e80a32bf2d3dd14b5587
 
-Package: omadeb-configs
-Version: 0.1.0+trixie
-Architecture: all
-Source: omakasui-configs
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 168
-Recommends: bash-completion, xdg-user-dirs
-Section: misc
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Default configuration for Omadeb
- Defaults for the shell and the command-line and desktop apps of Omadeb,
- kept in /usr/share/omadeb-configs and updated with the package. Files in
- home are thin includes or are never written at all: the user's own files
- always win, and removing the package leaves the session working.
- .
- Provides the omadeb dotfiles commands (install, customize, status, diff,
- reset) and an XDG layer with default applications, user directories and
- desktop entries.
-Filename: pool/omakasui-packages/configs/v0.1.0/omadeb-configs_0.1.0+trixie_all.deb
-Size: 37744
-MD5sum: 10f657a8949de191cd738e1592a4deb6
-SHA1: 653fe309d1123104af350ba5b2400cc883eec0a1
-SHA256: 2262d00f45e90d8925215ece68805674b2e907f8425e564ebe4968d9bfdc8424
-
 Package: omadeb-docker
 Version: 0.1.0+trixie
 Architecture: all
@@ -346,4 +320,30 @@ Size: 2196
 MD5sum: 306eb5cbe31338fe8afb99518a596b2a
 SHA1: 86036ebde7d44fb90a2091a789b9a7660bc3a190
 SHA256: b8ade30ffdfd08ca64cb06f058b569ef6d61c7f30168f0c8fe754674ca37e015
+
+Package: omadeb-configs
+Version: 0.2.0+trixie
+Architecture: all
+Source: omakasui-configs
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 168
+Recommends: bash-completion, xdg-user-dirs
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Default configuration for Omadeb
+ Defaults for the shell and the command-line and desktop apps of Omadeb,
+ kept in /usr/share/omadeb-configs and updated with the package. Files in
+ home are thin includes or are never written at all: the user's own files
+ always win, and removing the package leaves the session working.
+ .
+ Provides the omadeb dotfiles commands (install, customize, status, diff,
+ reset) and an XDG layer with default applications, user directories and
+ desktop entries.
+Filename: pool/omakasui-packages/configs/v0.2.0/omadeb-configs_0.2.0+trixie_all.deb
+Size: 37932
+MD5sum: 7bcda9283ec733d42b73a89ef8455692
+SHA1: 674bfc93c2b616bd7c5ba2af563598497e7ce1a6
+SHA256: 0d9e83718c60b847514dace43281fa042037abc391b94174eb7620a4d349ea8a
 
