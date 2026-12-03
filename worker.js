@@ -1,8 +1,29 @@
 /** Redirect APT pool paths to GitHub Release assets. */
 
+// Flat pool paths, pool/<tag>/<file>, point at the build repo. Other repos are
+// namespaced, pool/<repo>/<tag>/<file>, and their tags may contain slashes.
+// scripts/lib/pool.sh keeps the same list.
 const BUILD_REPO = "omakasui/build-apt-omakasui";
+const POOL_REPOS = { "omakasui-packages": "omakasui/omakasui-packages" };
 const KEYRING = "omakasui-core-archive-keyring";
 const PRODUCTS = ["omabuntu", "omadeb"];
+
+// Release asset URL of a pool path (the parts after "pool"), or null.
+function releaseAsset(parts) {
+  if (parts.length === 2) {
+    const [tag, filename] = parts;
+    return `https://github.com/${BUILD_REPO}/releases/download/${tag}/${filename}`;
+  }
+
+  const repo = POOL_REPOS[parts[0]];
+  if (repo && parts.length >= 3) {
+    const tag = parts.slice(1, -1).join("/");
+    const filename = parts[parts.length - 1];
+    return `https://github.com/${repo}/releases/download/${tag}/${filename}`;
+  }
+
+  return null;
+}
 
 // Resolve the pool path of `pkg` from a Packages index, or null.
 async function poolPath(origin, index, pkg) {
@@ -37,10 +58,8 @@ export default {
     if (isRead && /^(?:\/[a-z0-9-]+)?\/pool\//.test(url.pathname)) {
       const parts = url.pathname.split("/").filter(Boolean);
       const poolIndex = parts.indexOf("pool");
-      if (poolIndex >= 0 && parts.length === poolIndex + 3) {
-        const tag = parts[poolIndex + 1];
-        const filename = parts[poolIndex + 2];
-        const target = `https://github.com/${BUILD_REPO}/releases/download/${tag}/${filename}`;
+      const target = poolIndex >= 0 ? releaseAsset(parts.slice(poolIndex + 1)) : null;
+      if (target) {
         return Response.redirect(target, 302);
       }
     }

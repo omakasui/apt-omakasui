@@ -20,3 +20,5 @@ jobs:
         run: find scripts -name '*.sh' -print0 | xargs -0 -n1 bash -n
       - name: Check Worker syntax
         run: node --check worker.js
+      - name: Test Worker redirects
+        run: node scripts/test-worker.mjs

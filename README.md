@@ -2,7 +2,7 @@
 
 APT repository for [omakasui](https://omakasui.org) configuration packages (`omakasui-*`), served via GitHub Pages at `core.omakasui.org`.
 
-Metadata and the package index (`index/packages.tsv`) live in this repo. Binary packages are stored as GitHub Release assets in [build-apt-omakasui](https://github.com/omakasui/build-apt-omakasui). Each product has an isolated repository path, and the Cloudflare Worker redirects namespaced `/pool/` requests to the assets.
+Metadata and the package index (`index/packages.tsv`) live in this repo. Binary packages are stored as GitHub Release assets in [build-apt-omakasui](https://github.com/omakasui/build-apt-omakasui) and [omakasui-packages](https://github.com/omakasui/omakasui-packages). Each product has an isolated repository path, and the Cloudflare Worker redirects namespaced `/pool/` requests to the assets.
 
 ## Products, suites and architectures
 
@@ -41,8 +41,9 @@ If you are an upstream maintainer and have concerns about the distribution of yo
 
 ## Maintenance
 
-Package releases are published automatically from `build-apt-omakasui` through a
-single `packages-updated` batch event. GitHub Actions also exposes manual workflows
+Package releases are published automatically from `build-apt-omakasui` and
+`omakasui-packages` through `packages-updated` batch events. Only
+`build-apt-omakasui` sends the target catalog. GitHub Actions also exposes manual workflows
 for promotion and for exceptional index rebuilds or exact package removals.
 
 Run `make help` for the small set of local inspection and verification commands:
@@ -65,7 +66,7 @@ make prune-dry                                     # preview stale releases in b
 <product> <suite> <arch> <name> <version> <url> <size> <md5> <sha1> <sha256> <control_b64> <channel>
 ```
 
-`url` is the full GitHub Releases asset URL, stored as source of truth. When generating the `Packages` index, `update-index.sh` converts it to a pool-relative path (`pool/<tag>/<file>`). The Cloudflare Worker on `core.omakasui.org` redirects `pool/` requests to the corresponding GitHub Releases asset — no binaries are stored in this repo.
+`url` is the full GitHub Releases asset URL, stored as source of truth. When generating the `Packages` index, `update-index.sh` converts it to a pool-relative path: `pool/<tag>/<file>` for `build-apt-omakasui`, `pool/<repo>/<tag>/<file>` for the other repos listed in `scripts/lib/pool.sh` (their tags may contain slashes). The Cloudflare Worker on `core.omakasui.org` redirects `pool/` requests to the corresponding GitHub Releases asset — no binaries are stored in this repo.
 
 The identity of an entry is product, suite, architecture, package and channel. Product targets and lifecycle state are defined in `index/targets.tsv`.
 

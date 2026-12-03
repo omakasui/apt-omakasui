@@ -2,22 +2,24 @@
 # Verify that published APT metadata matches signatures and release assets.
 # Usage: check-mirror.sh [--base-url <url>] [--report <file>]
 #        [--key-url <url>] [--repo owner/repo]
+# --repo sets the repo of flat pool paths; namespaced ones follow scripts/lib/pool.sh.
 # Checks active product suites and frozen legacy suites: InRelease signature,
 # Packages hashes, release asset size/SHA256 and pool redirects.
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/lib/targets.sh"
+source "${SCRIPT_DIR}/lib/pool.sh"
 
 BASE_URL="https://core.omakasui.org" REPORT=""
 KEY_URL="https://github.com/omakasui/keyrings/raw/refs/heads/main/omakasui-core.gpg.key"
-REPO="omakasui/build-apt-omakasui"
+# shellcheck disable=SC2034 # --repo sets POOL_DEFAULT_REPO, read by pool_source
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --base-url) BASE_URL="${2%/}"; shift 2 ;;
     --report) REPORT="$2"; shift 2 ;;
     --key-url) KEY_URL="$2"; shift 2 ;;
-    --repo) REPO="$2"; shift 2 ;;
+    --repo) POOL_DEFAULT_REPO="$2"; shift 2 ;;
     *) echo "ERROR: unknown argument: $1" >&2; exit 1 ;;
   esac
 done
@@ -59,19 +61,25 @@ for dir in "${SUITE_DIRS[@]}"; do
   done
 done
 
-for tag in $(awk '{ n=split($2,u,"/"); print u[n-1] }' "$WORK/entries" | sort -u); do
-  gh api "repos/${REPO}/releases/tags/${tag}" \
-    --jq ".assets[] | \"${tag} \(.name) \(.size) \(.digest // \"\" | sub(\"^sha256:\"; \"\"))\"" \
+# Release of every pool path, "<repo> <tag> <file>".
+while read -r filename; do
+  [[ "$filename" == pool/*/* ]] || continue
+  pool_source "$filename"
+done < <(awk '{print $2}' "$WORK/entries" | sort -u) > "$WORK/sources"
+
+while read -r repo tag; do
+  gh api "repos/${repo}/releases/tags/${tag}" \
+    --jq ".assets[] | \"${repo} ${tag} \(.name) \(.size) \(.digest // \"\" | sub(\"^sha256:\"; \"\"))\"" \
     >> "$WORK/assets" 2>/dev/null || true
-done
+done < <(awk '{print $1, $2}' "$WORK/sources" | sort -u)
 touch "$WORK/assets"
 
 while read -r where filename size sha256; do
   checked=$((checked + 1))
-  n=${filename//[^\/]/}; [[ "${#n}" -eq 2 && "$filename" == pool/* ]] || { fail "${where}: unexpected Filename ${filename}"; continue; }
-  tag=${filename#pool/}; tag=${tag%%/*}; file=${filename##*/}
-  read -r _ _ asset_size asset_sha < <(awk -v t="$tag" -v f="$file" '$1==t && $2==f' "$WORK/assets") || true
-  if [[ -z "${asset_size:-}" ]]; then fail "${where}: ${file} missing from release ${tag}"
+  [[ "$filename" == pool/*/* ]] || { fail "${where}: unexpected Filename ${filename}"; continue; }
+  read -r repo tag file < <(pool_source "$filename")
+  read -r _ _ _ asset_size asset_sha < <(awk -v r="$repo" -v t="$tag" -v f="$file" '$1==r && $2==t && $3==f' "$WORK/assets") || true
+  if [[ -z "${asset_size:-}" ]]; then fail "${where}: ${file} missing from release ${repo}@${tag}"
   elif [[ "$asset_size" != "$size" ]]; then fail "${where}: ${file} size ${size} != asset ${asset_size}"
   elif [[ -n "$asset_sha" && "$asset_sha" != "$sha256" ]]; then fail "${where}: ${file} SHA256 differs from asset"
   fi
@@ -80,8 +88,9 @@ done < "$WORK/entries"
 
 # Pool redirects through the Worker, once per unique file.
 while read -r filename; do
-  tag=${filename#pool/}; tag=${tag%%/*}
-  want="https://github.com/${REPO}/releases/download/${tag}/${filename##*/}"
+  [[ "$filename" == pool/*/* ]] || continue
+  read -r repo tag file < <(pool_source "$filename")
+  want="https://github.com/${repo}/releases/download/${tag}/${file}"
   got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -I --retry 3 "${BASE_URL}/${filename}" || true)
   [[ "$got" == "302 ${want}" ]] || fail "redirect ${filename}: got '${got}'"
 done < <(awk '{print $2}' "$WORK/entries" | sort -u)

@@ -5,6 +5,7 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/lib/targets.sh"
+source "${SCRIPT_DIR}/lib/pool.sh"
 
 TARGET_FILTER=""
 while [[ $# -gt 0 ]]; do
@@ -47,8 +48,7 @@ for target in $TARGET_FILTER; do
       dir="$stable_dir"; [[ "$channel" == dev ]] && dir="$dev_dir"
       filename="$url"
       if [[ "$url" == https://github.com/*/releases/download/*/* ]]; then
-        tag="${url%/*}"; tag="${tag##*/}"
-        filename="pool/${tag}/${url##*/}"
+        filename=$(pool_filename "$url")
       fi
       control=$(printf '%s' "$control_b64" | base64 -d 2>/dev/null || true)
       write_entry "$dir"

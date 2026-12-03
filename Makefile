@@ -44,8 +44,9 @@ info: ## Show PKG entries
 validate: ## Validate targets and manifest integrity
 	@bash $(SCRIPTS)/validate.sh
 
-test: ## Test index generation and target isolation
+test: ## Test index generation, target isolation and Worker redirects
 	@bash $(SCRIPTS)/test.sh
+	@node $(SCRIPTS)/test-worker.mjs
 
 check: validate test ## Run all local checks
 

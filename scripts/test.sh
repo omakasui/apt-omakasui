@@ -72,4 +72,26 @@ mv "$SANDBOX/index/packages.tmp" "$SANDBOX/index/packages.tsv"
 ! awk '$1=="omadeb" && $2=="trixie" && $4=="omakasui-nvim"{found=1} END{exit !found}' "$SANDBOX/index/packages.tsv"
 awk '$1=="omabuntu" && $4=="omakasui-nvim"{found=1} END{exit !found}' "$SANDBOX/index/packages.tsv"
 
+# Assets of other release repos get namespaced pool paths; unknown repos are rejected.
+source "$ROOT/scripts/lib/pool.sh"
+monorepo_url="https://github.com/omakasui/omakasui-packages/releases/download/configs/v0.1.0/omakub-configs_0.1.0+noble_all.deb"
+monorepo_path="pool/omakasui-packages/configs/v0.1.0/omakub-configs_0.1.0+noble_all.deb"
+[[ "$(pool_filename "$monorepo_url")" == "$monorepo_path" ]] || { echo 'ERROR: wrong namespaced pool path'; exit 1; }
+[[ "$(pool_source "$monorepo_path")" == "omakasui/omakasui-packages configs/v0.1.0 omakub-configs_0.1.0+noble_all.deb" ]] || {
+  echo 'ERROR: namespaced pool path resolves to the wrong release'; exit 1;
+}
+[[ "$(pool_source pool/omakasui-nvim-0.0.3/omakub-nvim.deb)" == "omakasui/build-apt-omakasui omakasui-nvim-0.0.3 omakub-nvim.deb" ]] || {
+  echo 'ERROR: flat pool path resolves to the wrong release'; exit 1;
+}
+! pool_filename "https://github.com/someone/else/releases/download/v1/file.deb" 2>/dev/null || {
+  echo 'ERROR: unknown release repo accepted'; exit 1;
+}
+
+awk '$1=="omabuntu" && $2=="noble" && $4=="omakub-nvim" && !done { $4="omakub-configs"; $6=url; print; done=1 }' \
+  url="$monorepo_url" "$SANDBOX/index/packages.tsv" >> "$SANDBOX/index/packages.tsv"
+(cd "$SANDBOX" && bash "$ROOT/scripts/update-index.sh" --targets omabuntu/noble) >/dev/null
+grep -qx "Filename: ${monorepo_path}" "$SANDBOX/omabuntu/dists/noble/main/binary-amd64/Packages" || {
+  echo 'ERROR: namespaced pool path missing from the index'; exit 1;
+}
+
 echo 'Repository isolation tests OK.'
