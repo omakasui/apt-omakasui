@@ -178,54 +178,6 @@ MD5sum: 95e714d2855a87f3e946b296f35aad5c
 SHA1: 1eef557f29ec959fb10e02154b5c72e02432bfb5
 SHA256: 1e689a666031fc88bb1e2a228f4a48383048460b13caa1f61ef53662853c604a
 
-Package: omadeb
-Version: 0.1.0+trixie
-Architecture: all
-Source: omakasui-base
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 9
-Depends: omadeb-base (= 0.1.0+trixie), omadeb-gnome | omadeb-desktop
-Recommends: omadeb-configs, omadeb-docker, omadeb-gdm | omadeb-login, omadeb-plymouth
-Section: metapackages
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Omadeb, an omakase Debian setup for developers
- Installs the Omadeb core and its desktop module. The boot and login
- modules, Docker and the default configuration are recommended: each can be
- removed or replaced without breaking the rest.
-Filename: pool/omakasui-packages/base/v0.1.0/omadeb_0.1.0+trixie_all.deb
-Size: 2448
-MD5sum: d2e3a75d9a7382225a63d65aee96fc05
-SHA1: bcc0e0130385b0ad3d0668458ab65551297bb5ff
-SHA256: ca49634924dac49cea4a436b34aadb33150da5f0ff1eae8cf4815bf41d96c98c
-
-Package: omadeb-base
-Version: 0.1.0+trixie
-Architecture: all
-Source: omakasui-base
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 31
-Depends: curl, fzf, git, gpg, gum, imagemagick, jq, unzip, wget
-Recommends: alacritty, asdcontrol, autoconf, bat, bison, btop, build-essential, cargo, chromium, clang, cmake, default-libmysqlclient-dev, eza, fastfetch, fd-find, ffmpeg, ffmpegthumbnailer, firefox-esr, flameshot, flatpak, fonts-cascadia-mono-nf, gh, imv, lazygit, libffi-dev, libgdbm-dev, libjemalloc2, libmagickwand-dev, libncurses-dev, libpq-dev, libreadline-dev, libreoffice, libsqlite3-0, libssl-dev, libvips42t64, libyaml-dev, localsend, mpv, omadeb-nvim, omadeb-walker, pinta, pipx, pkg-config, plocate, postgresql-client, python3-pip, ripgrep, rustc, sqlite3, starship, tlp, tmux, ufw, wl-clipboard, xdg-terminal-exec, xournalpp, zlib1g-dev, zoxide
-Section: misc
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Omadeb core: tools and system settings
- The command-line tools the omadeb commands rely on, the default apps and
- build dependencies as recommendations, and system settings shipped as
- drop-ins: faster shutdown, a higher open-file limit, more inotify watches,
- TCP MTU probing, function keys first on Apple keyboards and Firefox
- policies.
- .
- Independent of the desktop: GNOME settings live in omadeb-gnome.
-Filename: pool/omakasui-packages/base/v0.1.0/omadeb-base_0.1.0+trixie_all.deb
-Size: 4296
-MD5sum: 99f7f9ea5fb57c7c83b78c7ea98cf269
-SHA1: 8532657df1427669b87812b41bdf393bf67da7a6
-SHA256: 455f98875496d057989cbca9d40ebddb05156ac71577e80a32bf2d3dd14b5587
-
 Package: omadeb-docker
 Version: 0.1.0+trixie
 Architecture: all
@@ -321,12 +273,60 @@ MD5sum: 306eb5cbe31338fe8afb99518a596b2a
 SHA1: 86036ebde7d44fb90a2091a789b9a7660bc3a190
 SHA256: b8ade30ffdfd08ca64cb06f058b569ef6d61c7f30168f0c8fe754674ca37e015
 
+Package: omadeb
+Version: 0.1.1+trixie
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omadeb-base (= 0.1.1+trixie), omadeb-gnome | omadeb-desktop
+Recommends: omadeb-configs, omadeb-docker, omadeb-gdm | omadeb-login, omadeb-plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omadeb, an omakase Debian setup for developers
+ Installs the Omadeb core and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+Filename: pool/omakasui-packages/base/v0.1.1/omadeb_0.1.1+trixie_all.deb
+Size: 2468
+MD5sum: 31ee54f4bb67287fc1a372c0b4505fbc
+SHA1: b979b74e9fd0a8da4b27bd70ba2cc3e88cce87e5
+SHA256: 6c80c2a70f0693fbe30df4372872f233150034858be9432f4a811dc8fe5e7f44
+
+Package: omadeb-base
+Version: 0.1.1+trixie
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 31
+Depends: curl, fzf, git, gpg, gum, imagemagick, jq, unzip, wget
+Recommends: alacritty, asdcontrol, autoconf, bat, bison, btop, build-essential, cargo, chromium, clang, cmake, default-libmysqlclient-dev, eza, fastfetch, fd-find, ffmpeg, ffmpegthumbnailer, firefox-esr, flameshot, flatpak, fonts-cascadia-mono-nf, gh, imv, lazygit, libffi-dev, libgdbm-dev, libjemalloc2, libmagickwand-dev, libncurses-dev, libpq-dev, libreadline-dev, libreoffice, libsqlite3-0, libssl-dev, libvips42t64, libyaml-dev, localsend, mpv, omadeb-nvim, omadeb-walker, pinta, pipx, pkg-config, plocate, postgresql-client, python3-pip, ripgrep, rustc, sqlite3, starship, tlp, tmux, ufw, wl-clipboard, xdg-terminal-exec, zlib1g-dev, zoxide
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omadeb core: tools and system settings
+ The command-line tools the omadeb commands rely on, the default apps and
+ build dependencies as recommendations, and system settings shipped as
+ drop-ins: faster shutdown, a higher open-file limit, more inotify watches,
+ TCP MTU probing, function keys first on Apple keyboards and Firefox
+ policies.
+ .
+ Independent of the desktop: GNOME settings live in omadeb-gnome.
+Filename: pool/omakasui-packages/base/v0.1.1/omadeb-base_0.1.1+trixie_all.deb
+Size: 4308
+MD5sum: 0d9f39499ba6c50eb4007407c0ece196
+SHA1: 27c3b02be53e4b4e0f83af90febb2e7a326af9db
+SHA256: 5317908baf552ccb5dbad8978a29eab7e267adc4c6612841a776130e59034af4
+
 Package: omadeb-configs
-Version: 0.2.0+trixie
+Version: 0.2.1+trixie
 Architecture: all
 Source: omakasui-configs
 Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 168
+Installed-Size: 167
 Recommends: bash-completion, xdg-user-dirs
 Section: misc
 Priority: optional
@@ -341,9 +341,9 @@ Description: Default configuration for Omadeb
  Provides the omadeb dotfiles commands (install, customize, status, diff,
  reset) and an XDG layer with default applications, user directories and
  desktop entries.
-Filename: pool/omakasui-packages/configs/v0.2.0/omadeb-configs_0.2.0+trixie_all.deb
-Size: 37932
-MD5sum: 7bcda9283ec733d42b73a89ef8455692
-SHA1: 674bfc93c2b616bd7c5ba2af563598497e7ce1a6
-SHA256: 0d9e83718c60b847514dace43281fa042037abc391b94174eb7620a4d349ea8a
+Filename: pool/omakasui-packages/configs/v0.2.1/omadeb-configs_0.2.1+trixie_all.deb
+Size: 37928
+MD5sum: a41390c56068b62e6c31316424366f94
+SHA1: a1b565af984a372b149c72c96627e75e9bc54ebc
+SHA256: bc7704496343f4ead70697d147f657e6caca59b922f9083f062b9b801becace2
 

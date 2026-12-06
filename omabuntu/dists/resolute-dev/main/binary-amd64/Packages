@@ -161,54 +161,6 @@ MD5sum: e0eaf61dbcbaeea67ac87adf9ee42115
 SHA1: 29c5152f15c9fc32d5ea246979694cda1405ca47
 SHA256: ed47852d13dfbd6187589b7e8f64f55f2c2ba63a8724b71ea5bcd0207a550efa
 
-Package: omakub
-Version: 0.1.0+resolute
-Architecture: all
-Source: omakasui-base
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 9
-Depends: omakub-base (= 0.1.0+resolute), omakub-gnome | omakub-desktop
-Recommends: omakub-configs, omakub-docker, omakub-gdm | omakub-login, omakub-plymouth
-Section: metapackages
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Omabuntu, an omakase Ubuntu setup for developers
- Installs the Omabuntu core and its desktop module. The boot and login
- modules, Docker and the default configuration are recommended: each can be
- removed or replaced without breaking the rest.
-Filename: pool/omakasui-packages/base/v0.1.0/omakub_0.1.0+resolute_all.deb
-Size: 2334
-MD5sum: 364308ead0f2e064e3f146803f008cee
-SHA1: 5878ca9459e2fbe786cb2586231e01993837fca1
-SHA256: f54c07da91024d67849f9197d8ce5e6fcc8355f6dd5aea5e0516faae1574c998
-
-Package: omakub-base
-Version: 0.1.0+resolute
-Architecture: all
-Source: omakasui-base
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 34
-Depends: curl, fzf, git, gpg, gum, imagemagick, jq, unzip, wget
-Recommends: alacritty, asdcontrol, autoconf, bat, bison, btop, build-essential, cargo, clang, cmake, eza, fastfetch, fd-find, ffmpeg, ffmpegthumbnailer, flameshot, flatpak, fonts-cascadia-mono-nf, gh, imv, lazygit, libffi-dev, libgdbm-dev, libjemalloc2, libmagickwand-dev, libmysqlclient-dev, libncurses-dev, libpq-dev, libreadline-dev, libreoffice, libsqlite3-0, libssl-dev, libvips42t64, libyaml-dev, localsend, mpv, omakub-nvim, omakub-walker, pinta, pipx, pkg-config, plocate, postgresql-client, python3-pip, ripgrep, rustc, sqlite3, starship, tlp, tmux, ufw, wl-clipboard, xdg-terminal-exec, xournalpp, zlib1g-dev, zoxide
-Section: misc
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Omabuntu core: tools and system settings
- The command-line tools the omakub commands rely on, the default apps and
- build dependencies as recommendations, and system settings shipped as
- drop-ins: faster shutdown, a higher open-file limit, more inotify watches,
- TCP MTU probing, function keys first on Apple keyboards, Firefox policies
- and a pin that keeps snapd away.
- .
- Independent of the desktop: GNOME settings live in omakub-gnome.
-Filename: pool/omakasui-packages/base/v0.1.0/omakub-base_0.1.0+resolute_all.deb
-Size: 4398
-MD5sum: c81a68398e7119c8e42d0ec4dd8179a8
-SHA1: 595f3bc127fe6d7a68538d7c6cba07b4bf6d3388
-SHA256: c67d5a3684c89cf0b49e221cbbd9da6e7fc5f2d52caae0f2237b8c9a1064a65e
-
 Package: omakub-docker
 Version: 0.1.0+resolute
 Architecture: all
@@ -303,12 +255,60 @@ MD5sum: 4c99ece76e1718b18e865a13e49097ba
 SHA1: d6150ab94b8d5d1d4f83f56a5b2d88dca787dfe2
 SHA256: 2e9343032451b9882c010be2b1617c5df2d49e44e8c4259aaeda55062881da9d
 
+Package: omakub
+Version: 0.1.1+resolute
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omakub-base (= 0.1.1+resolute), omakub-gnome | omakub-desktop
+Recommends: omakub-configs, omakub-docker, omakub-gdm | omakub-login, omakub-plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omabuntu, an omakase Ubuntu setup for developers
+ Installs the Omabuntu core and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+Filename: pool/omakasui-packages/base/v0.1.1/omakub_0.1.1+resolute_all.deb
+Size: 2366
+MD5sum: c7cec4de0376040d4f34fa3872612f8a
+SHA1: d7ed843572541f0c27457454aa3a37c2553d4ab4
+SHA256: 91e219313790f397a348d2e97b4793620f773d6b02d4a3d2b0beb504229d4cd3
+
+Package: omakub-base
+Version: 0.1.1+resolute
+Architecture: all
+Source: omakasui-base
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 34
+Depends: curl, fzf, git, gpg, gum, imagemagick, jq, unzip, wget
+Recommends: alacritty, asdcontrol, autoconf, bat, bison, btop, build-essential, cargo, clang, cmake, eza, fastfetch, fd-find, ffmpeg, ffmpegthumbnailer, flameshot, flatpak, fonts-cascadia-mono-nf, gh, imv, lazygit, libffi-dev, libgdbm-dev, libjemalloc2, libmagickwand-dev, libmysqlclient-dev, libncurses-dev, libpq-dev, libreadline-dev, libreoffice, libsqlite3-0, libssl-dev, libvips42t64, libyaml-dev, localsend, mpv, omakub-nvim, omakub-walker, pinta, pipx, pkg-config, plocate, postgresql-client, python3-pip, ripgrep, rustc, sqlite3, starship, tlp, tmux, ufw, wl-clipboard, xdg-terminal-exec, zlib1g-dev, zoxide
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omabuntu core: tools and system settings
+ The command-line tools the omakub commands rely on, the default apps and
+ build dependencies as recommendations, and system settings shipped as
+ drop-ins: faster shutdown, a higher open-file limit, more inotify watches,
+ TCP MTU probing, function keys first on Apple keyboards, Firefox policies
+ and a pin that keeps snapd away.
+ .
+ Independent of the desktop: GNOME settings live in omakub-gnome.
+Filename: pool/omakasui-packages/base/v0.1.1/omakub-base_0.1.1+resolute_all.deb
+Size: 4424
+MD5sum: 9c68460ef378ce3b5ed212bc612ec0bb
+SHA1: f800f51e6577e66ec456b628ec89d564a0dc88b8
+SHA256: 62bd31ee8eb450fc3d06a1e9bf3c7741014a0ce45c851fdf00ac76527643c472
+
 Package: omakub-configs
-Version: 0.2.0+resolute
+Version: 0.2.1+resolute
 Architecture: all
 Source: omakasui-configs
 Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 168
+Installed-Size: 167
 Recommends: bash-completion, xdg-user-dirs
 Section: misc
 Priority: optional
@@ -323,9 +323,9 @@ Description: Default configuration for Omabuntu
  Provides the omakub dotfiles commands (install, customize, status, diff,
  reset) and an XDG layer with default applications, user directories and
  desktop entries.
-Filename: pool/omakasui-packages/configs/v0.2.0/omakub-configs_0.2.0+resolute_all.deb
-Size: 38680
-MD5sum: dbf85d79a154d659c311264ad4232d05
-SHA1: 9b5247364cd3121d6468f2d57271f0abf7d116a4
-SHA256: 079619c78995fe4ff7ac7a44d3bfab26a76167849659709286f17d3362da3c9a
+Filename: pool/omakasui-packages/configs/v0.2.1/omakub-configs_0.2.1+resolute_all.deb
+Size: 38674
+MD5sum: 9dc30f20416bf591e8f4652237220324
+SHA1: 7b41aa953013ef409c79a8284aff2f3135ffa938
+SHA256: c9366b8f47527504beadafbcf5558afee30c659dc13a653f1f2e631ac027ff34
 
