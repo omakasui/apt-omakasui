@@ -26,6 +26,7 @@ Each product also exposes `*-dev` suites. Dev includes stable packages from the 
 | `omadeb-gnome` | [omadeb-gnome](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
 | `omadeb-nvim` | [omadeb-nvim](https://github.com/omakasui/omakasui-nvim) | omadeb/trixie | all |
 | `omadeb-plymouth` | [omadeb-plymouth](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
+| `omadeb-settings` | [omadeb-settings](https://github.com/omakasui/omakasui-packages) | omadeb/trixie | all |
 | `omadeb-walker` | [omadeb-walker](https://github.com/omakasui/omakasui) | omadeb/trixie | all |
 | `omadeb-zellij` | [omadeb-zellij](https://github.com/omakasui/omakasui-zellij) | omadeb/trixie | all |
 | `omakasui-core-archive-keyring` | [omakasui-core-archive-keyring](https://github.com/omakasui/keyrings) | omabuntu/noble, omabuntu/resolute, omadeb/trixie | all |
@@ -42,6 +43,7 @@ Each product also exposes `*-dev` suites. Dev includes stable packages from the 
 | `omakub-gnome` | [omakub-gnome](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-nvim` | [omakub-nvim](https://github.com/omakasui/omakasui-nvim) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-plymouth` | [omakub-plymouth](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
+| `omakub-settings` | [omakub-settings](https://github.com/omakasui/omakasui-packages) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-walker` | [omakub-walker](https://github.com/omakasui/omakasui) | omabuntu/noble, omabuntu/resolute | all |
 | `omakub-zellij` | [omakub-zellij](https://github.com/omakasui/omakasui-zellij) | omabuntu/noble, omabuntu/resolute | all |
 
