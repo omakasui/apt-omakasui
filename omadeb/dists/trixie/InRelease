@@ -4,13 +4,13 @@ Hash: SHA512
 Architectures: amd64 arm64
 Codename: trixie
 Components: main
-Date: Fri, 11 Dec 2026 05:43:35 +0000
+Date: Sat, 12 Dec 2026 10:21:31 +0000
 Description: Omadeb packages
 Label: Omadeb
 Origin: Omakasui
 Suite: trixie
 MD5Sum:
- cced810a2459dc053a6acf9c4873ef31              173 Release
+ 60d7379482272b25f3eecedf1336fee2              173 Release
  33f98d2a71d6c0260238316ee3245f05             7515 main/binary-amd64/Packages
  fb906165ee3d2db8a4a7597a4c4aba66             2340 main/binary-amd64/Packages.gz
  66b9cc4091e8cc7e7081476e01e5bb8f             2332 main/binary-amd64/Packages.xz
@@ -18,7 +18,7 @@ MD5Sum:
  fb906165ee3d2db8a4a7597a4c4aba66             2340 main/binary-arm64/Packages.gz
  66b9cc4091e8cc7e7081476e01e5bb8f             2332 main/binary-arm64/Packages.xz
 SHA1:
- 32bc5b025dffaebbcbbdecfa2381a6b0bbe33f86              173 Release
+ e97b4ae4bb1d294deabeaebfc73e19912c7af182              173 Release
  ae3ae03f4aac379ce87c99b0270dfe11a984d148             7515 main/binary-amd64/Packages
  030af1930223e56b68e0c02e71246942f6e7129e             2340 main/binary-amd64/Packages.gz
  8f21f1c7ed96b35df2a0341a82711d69fae27dd2             2332 main/binary-amd64/Packages.xz
@@ -26,7 +26,7 @@ SHA1:
  030af1930223e56b68e0c02e71246942f6e7129e             2340 main/binary-arm64/Packages.gz
  8f21f1c7ed96b35df2a0341a82711d69fae27dd2             2332 main/binary-arm64/Packages.xz
 SHA256:
- fd607410ff4bbd3508d4d2f6a583b36f86bd8d7f3cda206e0f93722df1c1c6c9              173 Release
+ 42fe926136a0b7609e8f5c844188b8bd5c1042c41556537240e5e4cbde2c6c11              173 Release
  dde1ccaeaf12fcc9cfb443c8d20d2e0bd94cc970e1f22ba762c1226bac1a234c             7515 main/binary-amd64/Packages
  4dd26d5d4dd28bb08e509b53a0881e3e2c408bb5d8d51c46e0a9f74aac9af7c0             2340 main/binary-amd64/Packages.gz
  901bc1321c2f77100c2963118798058d7215ba3ed72455475844302c0fe431b6             2332 main/binary-amd64/Packages.xz
@@ -34,7 +34,7 @@ SHA256:
  4dd26d5d4dd28bb08e509b53a0881e3e2c408bb5d8d51c46e0a9f74aac9af7c0             2340 main/binary-arm64/Packages.gz
  901bc1321c2f77100c2963118798058d7215ba3ed72455475844302c0fe431b6             2332 main/binary-arm64/Packages.xz
 SHA512:
- b09e734c3cd206906a2fde085f956bd4f57c6b30ac6b88e555af2a28c23b202d413e68d0a4103f1f8db021f5c5a4bc8548be82b083d0ceb6b98ea9ca60b68123              173 Release
+ 86d7ca83ca33b6c243dc00c37b17b044b077f9572af5b4ee0054dcd72a92186602fe8ab9c15b022b82c56100f0e93ba46bc9878258882a03032e6fbb1c68992d              173 Release
  a6354faeabf4ad86dc50da8eaafc9e805663d9cb29ae4b97f4e21338b0d4644a288b3f8a720e8e5165c70eab6204d1d7c74fc8a566009b8d7af199e7152cdc44             7515 main/binary-amd64/Packages
  bae748bc35465f693e7ccdf22e8f575651323d143054f412c88cd3165aedaa0502f328a3e94cfbb60162ad8114b94e108642ad08f4bd2a4b54ca267a099eb808             2340 main/binary-amd64/Packages.gz
  cbfb44724421fcc1c38848f5ab8dd34a142706df2eb9ba0bcf71def0cc3f27a76a56d1b679bfa2f01c9947b6fa267fa9b0f548568a824b97f585442814c40a00             2332 main/binary-amd64/Packages.xz
@@ -43,8 +43,8 @@ SHA512:
  cbfb44724421fcc1c38848f5ab8dd34a142706df2eb9ba0bcf71def0cc3f27a76a56d1b679bfa2f01c9947b6fa267fa9b0f548568a824b97f585442814c40a00             2332 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCaxuNhwAKCRDlP1HLTV4G
-368nAQDZbtD0IiYiG6YO6j7rLBp+NOfzksvZgeApaZVrFZKg+gD/VQB+fABMiX7k
-FJ8lbJt+B6HLV3kw5CWJeQszRGFBSQU=
-=A2SM
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCax0gKwAKCRDlP1HLTV4G
+3xRMAP9Q+UkFzkZwovvzJunHdgOFdtIrX+iicmEdn74PzO62fQEA67daLhbjTe/a
+tAHhAFzXYNxHzylj6sX1ZYxQlRETRg8=
+=iuBY
 -----END PGP SIGNATURE-----

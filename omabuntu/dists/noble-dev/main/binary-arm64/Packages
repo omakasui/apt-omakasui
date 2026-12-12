@@ -50,47 +50,6 @@ MD5sum: 09f7cbe10891947f240183596a07b662
 SHA1: 5edd660316ef0bae3448d60e8e3dfd8240698355
 SHA256: 8212bf41e27309acb62a9f9d4f33374bb4e6e6c3d0d96b97140086b880498b48
 
-Package: omakasui-nvim
-Version: 1:0.0.3
-Architecture: all
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 132967
-Depends: nvim, git, gum, xdg-utils
-Breaks: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
-Replaces: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
-Section: editors
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration (shared payload)
- Installs pre-cached LazyVim config and plugins to /usr/share/omakasui-nvim,
- plus the shared setup script. Install omakub-nvim or omadeb-nvim to get the
- project-specific setup command.
-Filename: pool/omakasui-nvim-0.0.3/omakasui-nvim_0.0.3-1+noble_all.deb
-Size: 78041230
-MD5sum: e80464d8be974b8f8c08b00bf569f6f9
-SHA1: 6da03cb201f01b1ef7e969291de1e97ca36efce0
-SHA256: 6a74a1f5e1590c84167c4aa23c63a558dc148cf6e97e672fb79d82f9cd49163c
-
-Package: omakub-nvim
-Version: 1:0.0.3
-Architecture: all
-Source: omakasui-nvim
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 12
-Depends: omakasui-nvim (= 1:0.0.3)
-Section: editors
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration for Omabuntu/Omakub
- Provides the omakub-setup-nvim command, which activates the shared
- omakasui-nvim payload for the current user.
-Filename: pool/omakasui-nvim-0.0.3/omakub-nvim_0.0.3-1+noble_all.deb
-Size: 2818
-MD5sum: 0979da03b8eda5692cd7a7e3571175c1
-SHA1: 85c366a51bbca05825774fdb006c4f006ffb6dc1
-SHA256: c4d068bd6c1fcf9c121a2d034a44204a2fecf3025eaa5a6d2481a06bb1d49d15
-
 Package: omakasui-zellij
 Version: 1:0.0.3
 Architecture: all
@@ -362,4 +321,45 @@ Size: 2462
 MD5sum: 5fa1fbc605887871f2d2a3b356100d09
 SHA1: 86596da3455fca7fb847cd04e7e978ac22b35c0c
 SHA256: 0d1f606cbfb2212104f601c4503315f1dd185427b74c85328218614bd6b82d1d
+
+Package: omakasui-nvim
+Version: 1:0.0.4
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 135045
+Depends: nvim, git, gum, xdg-utils
+Breaks: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
+Replaces: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
+Section: editors
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-nvim
+Description: Pre-built LazyVim configuration (shared payload)
+ Installs pre-cached LazyVim config and plugins to /usr/share/omakasui-nvim,
+ plus the shared setup script. Install omakub-nvim or omadeb-nvim to get the
+ project-specific setup command.
+Filename: pool/omakasui-nvim-0.0.4/omakasui-nvim_0.0.4-1+noble_all.deb
+Size: 78918548
+MD5sum: 4d2fd92177bce44c4dbf48e4487a5b05
+SHA1: fdb41c4e4c4300ca1531dd2de47e21cdebca623b
+SHA256: 516300eecb1ce753f4bb5564a1b7f88dc76c3cc6037aa8c0558cb7f3ef20aa19
+
+Package: omakub-nvim
+Version: 1:0.0.4
+Architecture: all
+Source: omakasui-nvim
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 12
+Depends: omakasui-nvim (= 1:0.0.4)
+Section: editors
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui-nvim
+Description: Pre-built LazyVim configuration for Omabuntu/Omakub
+ Provides the omakub-setup-nvim command, which activates the shared
+ omakasui-nvim payload for the current user.
+Filename: pool/omakasui-nvim-0.0.4/omakub-nvim_0.0.4-1+noble_all.deb
+Size: 2858
+MD5sum: ead2a540b1567ab7bd9c4f2f3466bf02
+SHA1: 0d4c784c4a6ddfc5f93354802076f2b210d44605
+SHA256: c534a0f639854b79abc293cdfdab59608a7e2fa274d2ee737c7667410de714b1
 
