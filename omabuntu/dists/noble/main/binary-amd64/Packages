@@ -51,10 +51,10 @@ SHA1: 5edd660316ef0bae3448d60e8e3dfd8240698355
 SHA256: 8212bf41e27309acb62a9f9d4f33374bb4e6e6c3d0d96b97140086b880498b48
 
 Package: omakasui-nvim
-Version: 1:0.0.3
+Version: 1:0.0.4
 Architecture: all
 Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 132967
+Installed-Size: 135045
 Depends: nvim, git, gum, xdg-utils
 Breaks: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
 Replaces: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
@@ -66,30 +66,30 @@ Description: Pre-built LazyVim configuration (shared payload)
  Installs pre-cached LazyVim config and plugins to /usr/share/omakasui-nvim,
  plus the shared setup script. Install omakub-nvim or omadeb-nvim to get the
  project-specific setup command.
-Filename: pool/omakasui-nvim-0.0.3/omakasui-nvim_0.0.3-1+noble_all.deb
-Size: 78041230
-MD5sum: e80464d8be974b8f8c08b00bf569f6f9
-SHA1: 6da03cb201f01b1ef7e969291de1e97ca36efce0
-SHA256: 6a74a1f5e1590c84167c4aa23c63a558dc148cf6e97e672fb79d82f9cd49163c
+Filename: pool/omakasui-nvim-0.0.4/omakasui-nvim_0.0.4-1+noble_all.deb
+Size: 78918548
+MD5sum: 4d2fd92177bce44c4dbf48e4487a5b05
+SHA1: fdb41c4e4c4300ca1531dd2de47e21cdebca623b
+SHA256: 516300eecb1ce753f4bb5564a1b7f88dc76c3cc6037aa8c0558cb7f3ef20aa19
 
 Package: omakub-nvim
-Version: 1:0.0.3
+Version: 1:0.0.4
 Architecture: all
 Source: omakasui-nvim
 Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
 Installed-Size: 12
-Depends: omakasui-nvim (= 1:0.0.3)
+Depends: omakasui-nvim (= 1:0.0.4)
 Section: editors
 Priority: optional
 Homepage: https://github.com/omakasui/omakasui-nvim
 Description: Pre-built LazyVim configuration for Omabuntu/Omakub
  Provides the omakub-setup-nvim command, which activates the shared
  omakasui-nvim payload for the current user.
-Filename: pool/omakasui-nvim-0.0.3/omakub-nvim_0.0.3-1+noble_all.deb
-Size: 2818
-MD5sum: 0979da03b8eda5692cd7a7e3571175c1
-SHA1: 85c366a51bbca05825774fdb006c4f006ffb6dc1
-SHA256: c4d068bd6c1fcf9c121a2d034a44204a2fecf3025eaa5a6d2481a06bb1d49d15
+Filename: pool/omakasui-nvim-0.0.4/omakub-nvim_0.0.4-1+noble_all.deb
+Size: 2858
+MD5sum: ead2a540b1567ab7bd9c4f2f3466bf02
+SHA1: 0d4c784c4a6ddfc5f93354802076f2b210d44605
+SHA256: c534a0f639854b79abc293cdfdab59608a7e2fa274d2ee737c7667410de714b1
 
 Package: omakasui-zellij
 Version: 1:0.0.3
@@ -177,4 +177,189 @@ Size: 3578
 MD5sum: b77a82559370b076bc5241981386a53f
 SHA1: b26a95d32adc8d8c99d2a37a2f9dde000ca534ae
 SHA256: 97a1a26667fc6e45ef2ebfce01afcde6c130c8257c5c3d55de467db03a2e1bc1
+
+Package: omakub-gdm
+Version: 0.1.0+noble
+Architecture: all
+Source: omakasui-gdm
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: gdm3
+Provides: omakub-login
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: GDM login module for Omabuntu
+ The login screen of Omabuntu. Provides omakub-login.
+ .
+ For now it carries only dependencies: the branded greeter moves here next,
+ as dconf snippets instead of edits to GDM's own files.
+Filename: pool/omakasui-packages/gdm/v0.1.0/omakub-gdm_0.1.0+noble_all.deb
+Size: 2086
+MD5sum: 3b5fc4cc0a95c36d2e45bf5c9e1db67d
+SHA1: 1edc36904229dc058b232ddb363f10a53a878369
+SHA256: 29223202db30a60b7107a717b00d43fff3069c054ef6c8724988db4b5b09637b
+
+Package: omakub-gnome
+Version: 0.1.0+noble
+Architecture: all
+Source: omakasui-gnome
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: gnome-shell
+Recommends: gir1.2-clutter-1.0, gir1.2-gtop-2.0, gnome-shell-extension-manager, gnome-software-plugin-flatpak, gnome-sushi, gnome-tweaks, nautilus-open-any-terminal, python3-nautilus
+Provides: omakub-desktop
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: GNOME desktop module for Omabuntu
+ The GNOME packages Omabuntu relies on. Provides omakub-desktop.
+ .
+ For now it carries only dependencies: settings, extensions and the GNOME
+ side of the omakub commands move here next.
+Filename: pool/omakasui-packages/gnome/v0.1.0/omakub-gnome_0.1.0+noble_all.deb
+Size: 2174
+MD5sum: 8cbb965f955ebcc380fcb794e1bd2f16
+SHA1: a04af8d6a481894ea8d573db2a4744d4d1986243
+SHA256: fd2889aa6aae9c35561120fee75878a6031e144976b003b75b69afdc5b7c4b84
+
+Package: omakub-plymouth
+Version: 0.1.0+noble
+Architecture: all
+Source: omakasui-plymouth
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Boot splash module for Omabuntu
+ The boot splash of Omabuntu.
+ .
+ For now it carries only dependencies: the theme moves here next, as a
+ plymouth alternative instead of a copy in /usr/share.
+Filename: pool/omakasui-packages/plymouth/v0.1.0/omakub-plymouth_0.1.0+noble_all.deb
+Size: 2048
+MD5sum: 7abfa2fc1cf2a12ffe13571128851d89
+SHA1: 7926380ada245a88a5949c104d259213451843c3
+SHA256: eb56a5bada1ef086ee12a1bd68d05a51cabeae7b0057d708f916929550a66c40
+
+Package: omakub-configs
+Version: 0.3.0+noble
+Architecture: all
+Source: omakasui-configs
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 135
+Recommends: bash-completion, xdg-user-dirs
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Default configuration for Omabuntu
+ Defaults for the shell and the terminal and command-line apps of Omabuntu,
+ in /usr/share/omakub-configs/home. omakub-config-seed copies each one into
+ home where the file is missing; from then on the copy is the user's, and
+ removing the package leaves it working.
+ .
+ Also an XDG layer with default applications, user directories, the default
+ terminal and desktop entries, which files in home override.
+Filename: pool/omakasui-packages/configs/v0.3.0/omakub-configs_0.3.0+noble_all.deb
+Size: 36170
+MD5sum: 31997f7abe8941b4f7c3c204cf4598bb
+SHA1: 40102a30e5646070bff8e7bcbeb5180a910896d7
+SHA256: 32178c1c2edb930e81f7bcd052132b0401a3519d58497d18afa4131c7e8b0b3e
+
+Package: omakub-docker
+Version: 0.1.1+noble
+Architecture: all
+Source: omakasui-docker
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 18
+Depends: docker-ce | docker.io, init-system-helpers
+Recommends: docker-buildx-plugin | docker-buildx, docker-compose-plugin | docker-compose-v2 | docker-compose, lazydocker, ufw-docker
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Docker settings for Omabuntu
+ Capped container logs, container DNS through the host's resolver, and
+ Docker started on demand by its socket instead of at boot.
+ .
+ Nobody joins the docker group, which is root-equivalent: Docker runs
+ through sudo or polkit. Sudoless Docker is an explicit choice, behind a
+ warning: omakub setup sudoless-docker.
+Filename: pool/omakasui-packages/docker/v0.1.1/omakub-docker_0.1.1+noble_all.deb
+Size: 3260
+MD5sum: f8805fceb66ffceba162af16b0207a29
+SHA1: b789e09030d0c3098cf31137c8e8f9b73ac37ed6
+SHA256: 4f7bbd4539b838e6e42dc793e3d3cbd10bda073f6e89f9c4e74614ef448d903b
+
+Package: omakub
+Version: 0.2.0+noble
+Architecture: all
+Source: omakasui-settings
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omakub-settings (= 0.2.0+noble), omakub-gnome | omakub-desktop
+Recommends: omakub-configs, omakub-docker, omakub-gdm | omakub-login, omakub-plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omabuntu, an omakase Ubuntu setup for developers
+ Installs the Omabuntu system settings and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+Filename: pool/omakasui-packages/settings/v0.2.0/omakub_0.2.0+noble_all.deb
+Size: 2582
+MD5sum: 43fd7c25f6634cba5f61e0a294f92955
+SHA1: fb71e4b7304303d0863a0dbe52bfe61fac62bf41
+SHA256: 02db99e6e2f609b57fc9ff92677415f1676905c7dbb77a5dce692a702534826a
+
+Package: omakub-settings
+Version: 0.2.0+noble
+Architecture: all
+Source: omakasui-settings
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 34
+Breaks: omakub-base (<< 0.2.0)
+Replaces: omakub-base (<< 0.2.0)
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omabuntu system settings
+ System settings shipped as drop-ins: faster shutdown, a higher open-file
+ limit, more inotify watches, TCP MTU probing, function keys first on Apple keyboards, Firefox policies and a pin that keeps snapd away.
+ .
+ Apps and tools are installed by Omabuntu itself; GNOME settings live in
+ omakub-gnome.
+Filename: pool/omakasui-packages/settings/v0.2.0/omakub-settings_0.2.0+noble_all.deb
+Size: 4250
+MD5sum: 4f2b23983049cec19a4dd79b590c37c9
+SHA1: c8d38ea3ec5b391af43c1f56665b86651de7c044
+SHA256: d47f56944dbc0b5554ae581f6f69b59a01e9c9d330821d26a621f0b164cd5426
+
+Package: omakub-base
+Version: 0.2.0+noble
+Architecture: all
+Source: omakasui-settings
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omakub-settings (= 0.2.0+noble)
+Section: oldlibs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: transitional package for omakub-settings
+ omakub-base became omakub-settings, which holds only the system settings.
+ This package can be removed.
+Filename: pool/omakasui-packages/settings/v0.2.0/omakub-base_0.2.0+noble_all.deb
+Size: 2462
+MD5sum: 5fa1fbc605887871f2d2a3b356100d09
+SHA1: 86596da3455fca7fb847cd04e7e978ac22b35c0c
+SHA256: 0d1f606cbfb2212104f601c4503315f1dd185427b74c85328218614bd6b82d1d
 
